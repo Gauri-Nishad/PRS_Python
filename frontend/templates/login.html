@@ -1,25 +1,23 @@
 {% extends "layout2.html" %}
-{% block title %}Landlord sign in | Property Palace{% endblock %}
+{% block title %}Landlord login | Property Palace{% endblock %}
 {% block body %}
-<section class="auth-shell">
-  <div class="auth-card">
-    <div class="auth-copy">
-      <span class="eyebrow dark">Landlord portal</span>
-      <h1>Welcome back.</h1>
-      <p>Sign in to manage your agricultural property listings.</p>
-    </div>
-    <form class="auth-form" action="{{ url_for('login') }}" method="post">
-      <label>
-        <span>Email address</span>
-        <input type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
-      </label>
-      <label>
-        <span>Password</span>
-        <input type="password" name="passw" placeholder="Enter your password" autocomplete="current-password" minlength="6" required>
-      </label>
-      <button class="auth-submit" type="submit">Sign in</button>
-      <p class="auth-switch">New landlord? <a href="{{ url_for('register') }}">Create an account</a></p>
-    </form>
-  </div>
+<section class="simple-auth-shell">
+  <form class="simple-auth-card" action="{{ url_for('login') }}" method="post">
+    <h1>Login</h1>
+    <p>Please login after registration.</p>
+
+    <label for="email">Email</label>
+    <input id="email" type="email" name="email" placeholder="Enter Email" autocomplete="email" required>
+
+    <label for="password">Password</label>
+    <input id="password" type="password" name="passw" placeholder="Enter Password" autocomplete="current-password" required>
+
+    <button type="submit">Login</button>
+
+    <p class="simple-auth-link">
+      Don't have an account?
+      <a href="{{ url_for('register') }}">Register</a>
+    </p>
+  </form>
 </section>
 {% endblock %}
