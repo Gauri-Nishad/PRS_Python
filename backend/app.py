@@ -300,6 +300,10 @@ def profile():
                 account.password = generate_password_hash(new_password)
                 account.re_password = ""
             db.session.commit()
+            if new_password:
+                session.clear()
+                flash("Your password has been updated. Please sign in again.", "success")
+                return redirect(url_for("login"))
             flash("Your profile has been updated.", "success")
             return redirect(url_for("profile"))
 

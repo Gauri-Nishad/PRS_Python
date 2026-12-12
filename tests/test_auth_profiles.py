@@ -198,9 +198,19 @@ class AuthenticationProfileTests(unittest.TestCase):
             },
         )
         self.assertEqual(updated.status_code, 302)
+        self.assertEqual(updated.headers["Location"], "/login")
         db.session.refresh(account)
         self.assertEqual(account.name, "Changed Name")
         self.assertTrue(check_password_hash(account.password, "new-password"))
+        with self.client.session_transaction() as browser_session:
+            self.assertNotIn("account_id", browser_session)
+
+        login = self.client.post(
+            "/login",
+            data={"email": account.email, "passw": "new-password"},
+        )
+        self.assertEqual(login.status_code, 302)
+        self.assertEqual(login.headers["Location"], "/account")
 
     def test_deleted_account_session_cannot_access_profile(self):
         account = self.create_account()
