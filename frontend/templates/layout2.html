@@ -12,7 +12,7 @@
       <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">PP</span><span>Property <strong>Palace</strong></span></a>
       <button class="nav-toggle" type="button" onclick="document.querySelector('.main-nav').classList.toggle('open')">Menu</button>
       <nav class="main-nav">
-        <a href="{{ url_for('index') }}">Explore</a>
+        <a href="{{ url_for('index') }}#listings">Explore</a>
         <a href="{{ url_for('newoffer') }}">Categories</a>
         {% if logged_in %}<a href="{{ url_for('account') }}">My account</a><a href="{{ url_for('logout') }}">Sign out</a>{% else %}<a href="{{ url_for('userlogin') }}">Sign in</a>{% endif %}
         <a class="nav-action" href="{{ url_for('landlord') }}">List your land</a>

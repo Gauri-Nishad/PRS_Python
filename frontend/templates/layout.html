@@ -18,7 +18,7 @@
       </a>
       <button class="nav-toggle" type="button" aria-label="Toggle navigation" onclick="document.querySelector('.main-nav').classList.toggle('open')">Menu</button>
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="{{ url_for('index') }}">Explore</a>
+        <a href="{{ url_for('index') }}#listings">Explore</a>
         <a href="{{ url_for('newoffer2') }}">Categories</a>
         {% if logged_in %}
           <a href="{{ url_for('account') }}">My account</a>
