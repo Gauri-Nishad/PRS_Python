@@ -1,7 +1,8 @@
 import os
 from pathlib import Path
-from datetime import datetime
+from datetime import datetime, timedelta
 from functools import wraps
+import hmac
 from urllib.parse import urlparse
 
 from flask import Flask, flash, redirect, render_template, request, session, url_for
@@ -20,7 +21,9 @@ app = Flask(
 
 app.secret_key = os.getenv("SECRET_KEY")
 if not app.secret_key:
-    app.secret_key = "development-only-change-me" if app.debug else os.urandom(32)
+    if os.getenv("RENDER"):
+        raise RuntimeError("SECRET_KEY must be configured for the deployed application.")
+    app.secret_key = "local-development-only-change-before-deployment"
 
 database_url = os.getenv("DATABASE_URL", "sqlite:///property.db")
 if database_url.startswith("postgres://"):
@@ -30,6 +33,7 @@ app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 app.config["SESSION_COOKIE_SECURE"] = os.getenv("RENDER", "") != ""
+app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=30)
 db = SQLAlchemy(app)
 
 
@@ -70,14 +74,37 @@ class Contacts(db.Model):
     date = db.Column(db.DateTime, default=datetime.utcnow)
 
 
+with app.app_context():
+    db.create_all()
+
+
 def logged_in():
-    return bool(session.get("account_id"))
+    return current_account() is not None
+
+
+def current_account():
+    account_id = session.get("account_id")
+    if account_id is None:
+        return None
+    account = db.session.get(Accounts, account_id)
+    if account is None:
+        session.clear()
+    return account
+
+
+@app.context_processor
+def inject_account_context():
+    account = current_account()
+    return {
+        "current_user": account,
+        "logged_in": account is not None,
+    }
 
 
 def login_required(view):
     @wraps(view)
     def wrapped(*args, **kwargs):
-        if not logged_in():
+        if current_account() is None:
             flash("Please sign in to continue.", "error")
             return redirect(url_for("login"))
         return view(*args, **kwargs)
@@ -88,10 +115,11 @@ def role_required(*roles):
     def decorator(view):
         @wraps(view)
         def wrapped(*args, **kwargs):
-            if not logged_in():
+            account = current_account()
+            if account is None:
                 flash("Please sign in to continue.", "error")
                 return redirect(url_for("login"))
-            if session.get("role") not in roles:
+            if account.role not in roles:
                 flash("This area is not available for your account.", "error")
                 return redirect(url_for("account"))
             return view(*args, **kwargs)
@@ -133,7 +161,6 @@ def index2():
 @app.route("/logout")
 def logout():
     session.clear()
-    flash("You have been signed out.", "success")
     return redirect(url_for("index"))
 
 
@@ -143,15 +170,17 @@ def login():
         email = request.form.get("email", "").strip().lower()
         password = request.form.get("passw", "")
         account = Accounts.query.filter_by(email=email).first()
-        if account and check_password_hash(account.password, password):
+        if (
+            account
+            and account.role == "Landlord"
+            and check_password_hash(account.password, password)
+        ):
+            session.clear()
             session["account_id"] = account.sno
-            session["account_name"] = account.name or account.email
-            session["role"] = account.role
+            session.permanent = True
             flash("Welcome back!", "success")
-            if account.role == "Landlord":
-                return redirect(url_for("account"))
-            return redirect(url_for("index"))
-        flash("Invalid email or password.", "error")
+            return redirect(url_for("account"))
+        flash("Invalid landlord credentials. Tenant accounts should use tenant sign in.", "error")
     return render_template("login.html")
 
 
@@ -162,7 +191,6 @@ def register():
         email = request.form.get("email", "").strip().lower()
         password = request.form.get("passw", "")
         re_password = request.form.get("re_password", "")
-        role = request.form.get("role", "Landlord").strip()
         if not name or not email or len(password) < 6:
             flash("Enter a name, email, and a password of at least 6 characters.", "error")
         elif password != re_password:
@@ -175,7 +203,7 @@ def register():
                 email=email,
                 password=generate_password_hash(password),
                 re_password="",
-                role=role,
+                role="Landlord",
             )
             db.session.add(account)
             db.session.commit()
@@ -220,10 +248,62 @@ def about():
 @app.route("/account")
 @login_required
 def account():
-    if session.get("role") == "Landlord":
-        listings = Details.query.filter_by(owner_id=session["account_id"]).order_by(Details.date.desc()).all()
-        return render_template("account.html", listings=listings, role="Landlord")
-    return render_template("account.html", listings=[], role="Tenant")
+    account = current_account()
+    listings = []
+    if account.role == "Landlord":
+        listings = Details.query.filter_by(owner_id=account.sno).order_by(Details.date.desc()).all()
+    return render_template(
+        "account.html",
+        account=account,
+        listings=listings,
+        role=account.role,
+        logged_in=True,
+    )
+
+
+@app.route("/profile", methods=["GET", "POST"])
+@login_required
+def profile():
+    account = current_account()
+    if request.method == "POST":
+        name = request.form.get("name", "").strip()
+        email = request.form.get("email", "").strip().lower()
+        current_password = request.form.get("current_password", "")
+        new_password = request.form.get("new_password", "")
+        confirm_password = request.form.get("confirm_password", "")
+        duplicate_email = Accounts.query.filter(
+            Accounts.email == email,
+            Accounts.sno != account.sno,
+        ).first()
+
+        if not check_password_hash(account.password, current_password):
+            flash("Enter your current password to confirm profile changes.", "error")
+        elif (
+            not name
+            or len(name) > 80
+            or not email
+            or len(email) > 120
+            or email.count("@") != 1
+            or "." not in email.rsplit("@", 1)[1]
+        ):
+            flash("Enter a valid name and email address.", "error")
+        elif duplicate_email:
+            flash("That email address is already associated with another account.", "error")
+        elif new_password and len(new_password) < 6:
+            flash("New passwords must be at least 6 characters long.", "error")
+        elif new_password != confirm_password:
+            flash("New passwords do not match.", "error")
+        else:
+            account.name = name
+            account.email = email
+            if new_password:
+                account.password = generate_password_hash(new_password)
+                account.re_password = ""
+            db.session.commit()
+            flash("Your profile has been updated.", "success")
+            return redirect(url_for("profile"))
+
+    return render_template("profile.html", account=account, logged_in=True)
 
 
 @app.route("/properties/<int:property_id>")
@@ -314,13 +394,17 @@ def userlogin():
         email = request.form.get("email", "").strip().lower()
         password = request.form.get("passw", "")
         account = Accounts.query.filter_by(email=email).first()
-        if account and check_password_hash(account.password, password):
+        if (
+            account
+            and account.role == "Tenant"
+            and check_password_hash(account.password, password)
+        ):
+            session.clear()
             session["account_id"] = account.sno
-            session["account_name"] = account.name or account.email
-            session["role"] = account.role
+            session.permanent = True
             flash("Welcome back!", "success")
             return redirect(url_for("account"))
-        flash("Invalid email or password.", "error")
+        flash("Invalid tenant credentials. Landlord accounts should use landlord sign in.", "error")
     return render_template("userlogin.html")
 
 
@@ -379,27 +463,29 @@ def dashboard():
         username = request.form.get("email")
         userpass = request.form.get("passw")
         if (
-            username == admin_email
+            username
+            and hmac.compare_digest(username.encode("utf-8"), admin_email.encode("utf-8"))
             and admin_password
-            and userpass == admin_password
+            and userpass
+            and hmac.compare_digest(userpass.encode("utf-8"), admin_password.encode("utf-8"))
         ):
+            session.clear()
             session["admin"] = True
             session["role"] = "Admin"
             flash("Admin dashboard unlocked.", "success")
         else:
             flash("Invalid admin credentials.", "error")
             return redirect(url_for("dashboard"))
-    if not session.get("admin"):
-        return render_template("admin.html")
+    if not session.get("admin") or session.get("role") != "Admin":
+        return render_template("admin.html", logged_in=False)
     return render_template(
         "dashboard.html",
         contacts=Contacts.query.order_by(Contacts.date.desc()).all(),
         accounts=Accounts.query.order_by(Accounts.date.desc()).all(),
         details=Details.query.order_by(Details.date.desc()).all(),
+        logged_in=False,
     )
 
 
 if __name__ == "__main__":
-    with app.app_context():
-        db.create_all()
     app.run(debug=True, port=5000)

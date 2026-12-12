@@ -67,9 +67,15 @@
         <a class="text-link" href="{{ url_for('index') }}">Clear search →</a>
       {% else %}
         <h3>No properties have been listed yet.</h3>
-        <p>Landlords can sign in to publish the first property. You can also browse land categories while listings are being added.</p>
+        {% if current_user and current_user.role == "Tenant" %}
+          <p>Browse land categories while new listings are being added.</p>
+        {% else %}
+          <p>Landlords can sign in to publish the first property. You can also browse land categories while listings are being added.</p>
+        {% endif %}
         <div class="empty-actions">
-          <a class="empty-primary" href="{{ url_for('login') }}">List your land</a>
+          {% if not current_user or current_user.role == "Landlord" %}
+            <a class="empty-primary" href="{{ url_for('login') }}">List your land</a>
+          {% endif %}
           <a class="text-link" href="{{ url_for('newoffer2') }}">Browse categories →</a>
         </div>
       {% endif %}

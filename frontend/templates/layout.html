@@ -21,12 +21,36 @@
         <a href="{{ url_for('index') }}#listings">Explore</a>
         <a href="{{ url_for('newoffer2') }}">Categories</a>
         {% if logged_in %}
-          <a href="{{ url_for('account') }}">My account</a>
-          <a href="{{ url_for('logout') }}">Sign out</a>
+          <details class="profile-menu">
+            <summary class="profile-menu-trigger" aria-label="Open profile menu for {{ current_user.name }}">
+              <span class="profile-avatar" aria-hidden="true">
+                <svg class="profile-icon" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="8" r="3.5"></circle>
+                  <path d="M5 20c.7-3.5 3.2-5.3 7-5.3s6.3 1.8 7 5.3"></path>
+                </svg>
+              </span>
+              <span class="profile-menu-identity">
+                <span class="profile-menu-name">{{ current_user.name }}</span>
+                <span class="profile-menu-role">{{ current_user.role }}</span>
+              </span>
+              <svg class="profile-menu-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"></path></svg>
+            </summary>
+            <div class="profile-menu-panel">
+              <div class="profile-menu-heading">
+                <strong>{{ current_user.name }}</strong>
+                <span>{{ current_user.role }} account</span>
+              </div>
+              <a href="{{ url_for('account') }}">My account</a>
+              <a href="{{ url_for('profile') }}">Edit profile</a>
+              <a href="{{ url_for('logout') }}">Sign out</a>
+            </div>
+          </details>
         {% else %}
           <a href="{{ url_for('userlogin') }}">Sign in</a>
         {% endif %}
-        <a class="nav-action" href="{{ url_for('landlord') }}">List your land</a>
+        {% if not current_user or current_user.role == "Landlord" %}
+          <a class="nav-action" href="{{ url_for('landlord') }}">List your land</a>
+        {% endif %}
       </nav>
     </div>
   </header>

@@ -15,7 +15,9 @@
         <a href="{{ url_for('index') }}#listings">Explore</a>
         <a href="{{ url_for('newoffer') }}">Categories</a>
         {% if logged_in %}<a href="{{ url_for('account') }}">My account</a><a href="{{ url_for('logout') }}">Sign out</a>{% else %}<a href="{{ url_for('userlogin') }}">Sign in</a>{% endif %}
-        <a class="nav-action" href="{{ url_for('landlord') }}">List your land</a>
+        {% if not current_user or current_user.role == "Landlord" %}
+          <a class="nav-action" href="{{ url_for('landlord') }}">List your land</a>
+        {% endif %}
       </nav>
     </div>
   </header>

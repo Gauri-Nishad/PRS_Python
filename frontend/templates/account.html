@@ -1,50 +1,126 @@
 {% extends "layout.html" %}
 {% block title %}My account | Property Palace{% endblock %}
 {% block body %}
-<section class="section-shell" style="padding-top:150px">
-  <div class="section-heading">
+<section class="account-dashboard">
+  <div class="account-page-heading">
     <div>
-      <span class="eyebrow dark">User dashboard</span>
-      <h2>{% if role == "Landlord" %}My property listings{% else %}Tenant account{% endif %}</h2>
+      <span class="eyebrow dark">Account overview</span>
+      <h1>Your dashboard</h1>
     </div>
+    <p>Manage your profile and find the tools for your account.</p>
+  </div>
+
+  <section class="account-hero" aria-label="Your account">
+    <div class="account-avatar" aria-hidden="true">{{ (account.name or "U")[:1]|upper }}</div>
+    <div class="account-hero-details">
+      <span class="account-role-badge">{{ role }} account</span>
+      <h2>Welcome back, {{ account.name }}</h2>
+      <p>{{ account.email }}</p>
+    </div>
+    <a class="account-edit-link" href="{{ url_for('profile') }}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>
+      Edit profile
+    </a>
+  </section>
+
+  <div class="account-metrics">
+    <article class="account-metric">
+      <span>Account type</span>
+      <strong>{{ role }}</strong>
+    </article>
+    <article class="account-metric">
+      <span>Member since</span>
+      <strong>{{ account.date.strftime("%b %Y") if account.date else "—" }}</strong>
+    </article>
     {% if role == "Landlord" %}
-      <a class="text-link" href="{{ url_for('landlord') }}">+ Add a listing</a>
+      <article class="account-metric">
+        <span>Your listings</span>
+        <strong>{{ listings|length }}</strong>
+      </article>
     {% endif %}
   </div>
 
   {% if role == "Landlord" %}
-    {% if listings %}
-      <div class="property-grid">
-        {% for listing in listings %}
-        <article class="property-card">
-          <div class="property-image">
-            <span class="soil-badge">{{ listing.type or "Agricultural" }}</span>
-          </div>
-          <div class="property-body">
-            <p class="property-location">{{ listing.location }}</p>
-            <h3>{{ listing.name }}</h3>
-            <p class="property-price"><strong>₹{{ "{:,}".format(listing.price or 0) }}</strong></p>
-            <a class="card-action" href="{{ url_for('property_detail', property_id=listing.sno) }}">View public page</a>
-            <form action="{{ url_for('delete_property', property_id=listing.sno) }}" method="post" onsubmit="return confirm('Delete this listing?')">
-              <button type="submit" class="card-action" style="width:100%;background:white;color:#9b3d35;cursor:pointer">Delete listing</button>
-            </form>
-          </div>
-        </article>
-        {% endfor %}
+    <section class="account-panel">
+      <div class="account-section-heading">
+        <div>
+          <span class="eyebrow dark">Property management</span>
+          <h2>Your listings</h2>
+          <p>Manage the land you have published for rent.</p>
+        </div>
+        <a class="account-primary-link" href="{{ url_for('landlord') }}">
+          <span aria-hidden="true">+</span> Add a listing
+        </a>
       </div>
-    {% else %}
-      <div class="empty-state">
-        <h3>You have no listings yet.</h3>
-        <p>Publish your first agricultural property.</p>
-        <a class="text-link" href="{{ url_for('landlord') }}">Create a listing →</a>
-      </div>
-    {% endif %}
+
+      {% if listings %}
+        <div class="account-listing-list">
+          {% for listing in listings %}
+            <article class="account-listing">
+              <div class="account-listing-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M3 19 12 5l9 14H3Z"/><path d="m8 15 3-4 2 3 2-2 2 3"/></svg>
+              </div>
+              <div class="account-listing-details">
+                <span class="account-listing-type">{{ listing.type or "Agricultural" }}</span>
+                <h3>{{ listing.name }}</h3>
+                <p>{{ listing.location }}</p>
+              </div>
+              <div class="account-listing-price">
+                <strong>₹{{ "{:,}".format(listing.price or 0) }}</strong>
+                <span>per month</span>
+              </div>
+              <div class="account-listing-actions">
+                <a href="{{ url_for('property_detail', property_id=listing.sno) }}">View listing</a>
+                <form action="{{ url_for('delete_property', property_id=listing.sno) }}" method="post" onsubmit="return confirm('Delete this listing?')">
+                  <button type="submit">Delete</button>
+                </form>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="account-empty-state">
+          <div class="account-empty-mark" aria-hidden="true">+</div>
+          <div>
+            <h3>No listings yet</h3>
+            <p>Publish your first property to help tenants find your land.</p>
+          </div>
+          <a class="account-primary-link" href="{{ url_for('landlord') }}">Create a listing</a>
+        </div>
+      {% endif %}
+    </section>
   {% else %}
-    <div class="empty-state">
-      <h3>Welcome to Property Palace.</h3>
-      <p>Search properties, view details, and contact landowners.</p>
-      <a class="text-link" href="{{ url_for('index') }}">Explore land →</a>
-    </div>
+    <section class="account-panel">
+      <div class="account-section-heading">
+        <div>
+          <span class="eyebrow dark">For tenants</span>
+          <h2>Find your next property</h2>
+          <p>Explore available land and browse by soil type.</p>
+        </div>
+      </div>
+      <div class="account-shortcut-grid">
+        <a class="account-shortcut" href="{{ url_for('index') }}#listings">
+          <span class="account-shortcut-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+          </span>
+          <span>
+            <strong>Explore properties</strong>
+            <small>Search the latest land listings.</small>
+          </span>
+          <span class="account-shortcut-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="account-shortcut" href="{{ url_for('newoffer2') }}">
+          <span class="account-shortcut-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/><circle cx="8" cy="5" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="10" cy="19" r="1.5"/></svg>
+          </span>
+          <span>
+            <strong>Browse categories</strong>
+            <small>Find properties by soil type.</small>
+          </span>
+          <span class="account-shortcut-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
   {% endif %}
 </section>
 {% endblock %}

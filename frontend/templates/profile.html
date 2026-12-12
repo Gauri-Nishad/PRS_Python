@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+{% block title %}Edit profile | Property Palace{% endblock %}
+{% block body %}
+<section class="simple-auth-shell">
+  <form class="simple-auth-card profile-form" action="{{ url_for('profile') }}" method="post">
+    <span class="eyebrow dark">Account settings</span>
+    <h1>Edit profile</h1>
+    <p>Update your account details. Your role is {{ account.role|lower }} and cannot be changed here.</p>
+
+    <label for="profile-name">Full name</label>
+    <input id="profile-name" type="text" name="name" value="{{ account.name }}" maxlength="80" autocomplete="name" required>
+
+    <label for="profile-email">Email address</label>
+    <input id="profile-email" type="email" name="email" value="{{ account.email }}" maxlength="120" autocomplete="email" required>
+
+    <label for="current-password">Current password <b>*</b></label>
+    <div class="password-input-wrap">
+      <input id="current-password" type="password" name="current_password" autocomplete="current-password" required>
+      <button class="password-toggle" type="button" data-password-toggle aria-label="Show password" aria-pressed="false" aria-controls="current-password">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m3 3 18 18"/></svg>
+      </button>
+    </div>
+
+    <label for="new-password">New password <small>Leave blank to keep your current password</small></label>
+    <div class="password-input-wrap">
+      <input id="new-password" type="password" name="new_password" autocomplete="new-password" minlength="6">
+      <button class="password-toggle" type="button" data-password-toggle aria-label="Show password" aria-pressed="false" aria-controls="new-password">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m3 3 18 18"/></svg>
+      </button>
+    </div>
+
+    <label for="confirm-password">Confirm new password</label>
+    <div class="password-input-wrap">
+      <input id="confirm-password" type="password" name="confirm_password" autocomplete="new-password">
+      <button class="password-toggle" type="button" data-password-toggle aria-label="Show password" aria-pressed="false" aria-controls="confirm-password">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m3 3 18 18"/></svg>
+      </button>
+    </div>
+
+    <button type="submit">Save changes</button>
+    <p class="simple-auth-link"><a href="{{ url_for('account') }}">Back to my account</a></p>
+  </form>
+</section>
+{% endblock %}

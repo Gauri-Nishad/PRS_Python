@@ -29,7 +29,15 @@
     {% endfor %}
   </div>
   {% else %}
-  <div class="empty-state"><h3>No listings yet.</h3><p>Be the first to add a property.</p><a class="text-link" href="{{ url_for('landlord') }}">List your land →</a></div>
+  <div class="empty-state">
+    <h3>No listings yet.</h3>
+    {% if current_user and current_user.role == "Tenant" %}
+      <p>Check back soon for available properties.</p>
+    {% else %}
+      <p>Be the first to add a property.</p>
+      <a class="text-link" href="{{ url_for('landlord') }}">List your land →</a>
+    {% endif %}
+  </div>
   {% endif %}
 </section>
 {% endblock %}
