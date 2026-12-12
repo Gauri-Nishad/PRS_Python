@@ -10,7 +10,12 @@
     <input id="email" type="email" name="email" placeholder="Enter admin email" autocomplete="username" required>
 
     <label for="password">Password</label>
-    <input id="password" type="password" name="passw" placeholder="Enter password" autocomplete="current-password" required>
+    <div class="password-input-wrap">
+      <input id="password" type="password" name="passw" placeholder="Enter password" autocomplete="current-password" required>
+      <button class="password-toggle" type="button" data-password-toggle aria-label="Show password" aria-pressed="false" aria-controls="password">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m3 3 18 18"/></svg>
+      </button>
+    </div>
 
     <button type="submit">Open dashboard</button>
   </form>

@@ -235,6 +235,31 @@ a { color: inherit; text-decoration: none; }
   background: white;
   box-shadow: 0 0 0 4px rgba(47,110,78,.1);
 }
+.password-input-wrap { position: relative; width: 100%; }
+.password-input-wrap input { padding-right: 52px !important; }
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  display: grid;
+  width: 36px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  place-items: center;
+  margin: 0 !important;
+  padding: 7px !important;
+  transform: translateY(-50%);
+  border: 0 !important;
+  border-radius: 5px !important;
+  background: transparent !important;
+  color: var(--muted) !important;
+  cursor: pointer;
+}
+.password-toggle:hover { background: #edf1e8 !important; color: var(--forest) !important; }
+.password-toggle:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
+.password-toggle svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.password-toggle .eye-slash { display: none; }
+.password-toggle[aria-pressed="true"] .eye-slash { display: block; }
 .auth-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .auth-submit {
   height: 54px;
@@ -294,6 +319,7 @@ a { color: inherit; text-decoration: none; }
   border-color: var(--green);
   outline: 3px solid rgba(47,110,78,.10);
 }
+.simple-auth-card .password-input-wrap input { margin: 0; }
 .simple-auth-card textarea {
   width: 100%;
   min-height: 130px;

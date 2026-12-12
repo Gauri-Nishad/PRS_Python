@@ -20,11 +20,21 @@
       <div class="auth-field-row">
         <label>
           <span>Password</span>
-          <input type="password" name="passw" placeholder="Minimum 6 characters" autocomplete="new-password" minlength="6" required>
+          <div class="password-input-wrap">
+            <input id="landlord-register-password" type="password" name="passw" placeholder="Minimum 6 characters" autocomplete="new-password" minlength="6" required>
+            <button class="password-toggle" type="button" data-password-toggle aria-label="Show password" aria-pressed="false" aria-controls="landlord-register-password">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m3 3 18 18"/></svg>
+            </button>
+          </div>
         </label>
         <label>
           <span>Confirm password</span>
-          <input type="password" name="re_password" placeholder="Repeat password" autocomplete="new-password" minlength="6" required>
+          <div class="password-input-wrap">
+            <input id="landlord-register-password-confirm" type="password" name="re_password" placeholder="Repeat password" autocomplete="new-password" minlength="6" required>
+            <button class="password-toggle" type="button" data-password-toggle aria-label="Show password" aria-pressed="false" aria-controls="landlord-register-password-confirm">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m3 3 18 18"/></svg>
+            </button>
+          </div>
         </label>
       </div>
       <input type="hidden" name="role" value="Landlord">
