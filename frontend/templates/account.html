@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+{% block title %}My account | Property Palace{% endblock %}
+{% block body %}
+<section class="section-shell" style="padding-top:150px">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow dark">User dashboard</span>
+      <h2>{% if role == "Landlord" %}My property listings{% else %}Tenant account{% endif %}</h2>
+    </div>
+    {% if role == "Landlord" %}
+      <a class="text-link" href="{{ url_for('landlord') }}">+ Add a listing</a>
+    {% endif %}
+  </div>
+
+  {% if role == "Landlord" %}
+    {% if listings %}
+      <div class="property-grid">
+        {% for listing in listings %}
+        <article class="property-card">
+          <div class="property-image">
+            <span class="soil-badge">{{ listing.type or "Agricultural" }}</span>
+          </div>
+          <div class="property-body">
+            <p class="property-location">{{ listing.location }}</p>
+            <h3>{{ listing.name }}</h3>
+            <p class="property-price"><strong>₹{{ "{:,}".format(listing.price or 0) }}</strong></p>
+            <a class="card-action" href="{{ url_for('property_detail', property_id=listing.sno) }}">View public page</a>
+            <form action="{{ url_for('delete_property', property_id=listing.sno) }}" method="post" onsubmit="return confirm('Delete this listing?')">
+              <button type="submit" class="card-action" style="width:100%;background:white;color:#9b3d35;cursor:pointer">Delete listing</button>
+            </form>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <h3>You have no listings yet.</h3>
+        <p>Publish your first agricultural property.</p>
+        <a class="text-link" href="{{ url_for('landlord') }}">Create a listing →</a>
+      </div>
+    {% endif %}
+  {% else %}
+    <div class="empty-state">
+      <h3>Welcome to Property Palace.</h3>
+      <p>Search properties, view details, and contact landowners.</p>
+      <a class="text-link" href="{{ url_for('index') }}">Explore land →</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

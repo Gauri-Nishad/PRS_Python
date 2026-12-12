@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+{% block title %}{{ listing.name }} | Property Palace{% endblock %}
+{% block body %}
+<section class="section-shell" style="padding-top:150px">
+  <div class="property-grid" style="grid-template-columns:minmax(0,1.5fr) minmax(280px,.7fr)">
+    <div class="property-card">
+      <div class="property-image" style="height:420px">
+        <span class="soil-badge">{{ listing.type or "Agricultural" }}</span>
+      </div>
+    </div>
+    <aside class="property-card">
+      <div class="property-body">
+        <p class="property-location">{{ listing.location }}</p>
+        <h3>{{ listing.name }}</h3>
+        <p class="property-price"><strong>₹{{ "{:,}".format(listing.price or 0) }}</strong><span>/ month</span></p>
+        <dl class="property-meta">
+          <div><dt>Area</dt><dd>{{ listing.area or "—" }} sq ft</dd></div>
+          <div><dt>Owner</dt><dd>{{ listing.owner or "Private owner" }}</dd></div>
+        </dl>
+        <p>{{ listing.subject or "No description provided." }}</p>
+        <a class="card-action" href="tel:{{ listing.contact_no }}">Call {{ listing.contact_no }}</a>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

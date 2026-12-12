@@ -1,0 +1,85 @@
+{% extends "layout.html" %}
+{% block title %}Property Palace | Find agricultural land{% endblock %}
+{% block body %}
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="eyebrow">Agricultural property marketplace</span>
+    <h1>Find land with room<br>for your <em>next chapter.</em></h1>
+    <p>Discover verified agricultural properties by location, soil type, and budget.</p>
+    <form class="search-panel" action="{{ url_for('index') }}" method="get">
+      <label>
+        <span>Location or keyword</span>
+        <input type="search" name="q" value="{{ query }}" placeholder="Try Pune or clay soil">
+      </label>
+      <label>
+        <span>Soil type</span>
+        <select name="type">
+          <option value="">All soil types</option>
+          {% for soil in ['Black','Red','Clay','Loamy','Sandy','Silty','Peaty'] %}
+            <option value="{{ soil }}" {% if type_filter|lower == soil|lower %}selected{% endif %}>{{ soil }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <button type="submit">Search properties</button>
+    </form>
+  </div>
+</section>
+
+<section class="section-shell">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow dark">Available listings</span>
+      <h2>{% if query or type_filter %}Search results{% else %}Recently added land{% endif %}</h2>
+    </div>
+    <a class="text-link" href="{{ url_for('newoffer2') }}">Browse categories →</a>
+  </div>
+
+  {% if detai %}
+    <div class="property-grid">
+      {% for det in detai %}
+      <article class="property-card">
+        <div class="property-image">
+          <span class="soil-badge">{{ det.type or 'Agricultural' }}</span>
+          <span class="listing-mark">For rent</span>
+        </div>
+        <div class="property-body">
+          <div>
+            <p class="property-location">{{ det.location }}</p>
+            <h3>{{ det.name }}</h3>
+          </div>
+          <p class="property-price"><strong>₹{{ "{:,}".format(det.price or 0) }}</strong><span>/ month</span></p>
+          <dl class="property-meta">
+            <div><dt>Area</dt><dd>{{ det.area or '—' }} sq ft</dd></div>
+            <div><dt>Contact</dt><dd>{{ det.contact_no }}</dd></div>
+          </dl>
+          <a class="card-action" href="{{ url_for('property_detail', property_id=det.sno) }}">View details</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <h3>No properties match your search.</h3>
+      <p>Clear your filters or try another location.</p>
+      <a class="text-link" href="{{ url_for('index') }}">View all properties →</a>
+    </div>
+  {% endif %}
+</section>
+
+<section class="category-section">
+  <div class="section-shell">
+    <div class="section-heading">
+      <div><span class="eyebrow dark">Explore by soil</span><h2>Choose the land you need</h2></div>
+    </div>
+    <div class="category-grid">
+      {% for soil in ['Black','Red','Clay','Loamy'] %}
+        <a class="category-card" href="{{ url_for('index', type=soil) }}">
+          <span>{{ soil }}</span>
+          <strong>Explore {{ soil.lower() }} soil →</strong>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
