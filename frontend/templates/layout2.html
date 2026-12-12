@@ -14,9 +14,7 @@
       <nav class="main-nav">
         <a href="{{ url_for('index') }}">Explore</a>
         <a href="{{ url_for('newoffer') }}">Categories</a>
-        <a href="{{ url_for('about') }}">About</a>
-        <a href="{{ url_for('contact') }}">Contact</a>
-        {% if logged_in %}<a href="{{ url_for('logout') }}">Sign out</a>{% else %}<a href="{{ url_for('userlogin') }}">Sign in</a>{% endif %}
+        {% if logged_in %}<a href="{{ url_for('account') }}">My account</a><a href="{{ url_for('logout') }}">Sign out</a>{% else %}<a href="{{ url_for('userlogin') }}">Sign in</a>{% endif %}
         <a class="nav-action" href="{{ url_for('landlord') }}">List your land</a>
       </nav>
     </div>

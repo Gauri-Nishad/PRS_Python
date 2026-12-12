@@ -20,8 +20,6 @@
       <nav class="main-nav" aria-label="Main navigation">
         <a href="{{ url_for('index') }}">Explore</a>
         <a href="{{ url_for('newoffer2') }}">Categories</a>
-        <a href="{{ url_for('about') }}">About</a>
-        <a href="{{ url_for('contact') }}">Contact</a>
         {% if logged_in %}
           <a href="{{ url_for('account') }}">My account</a>
           <a href="{{ url_for('logout') }}">Sign out</a>
