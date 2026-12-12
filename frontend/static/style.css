@@ -287,6 +287,20 @@ a { color: inherit; text-decoration: none; }
   border-color: var(--green);
   outline: 3px solid rgba(47,110,78,.10);
 }
+.simple-auth-card textarea {
+  width: 100%;
+  min-height: 130px;
+  resize: vertical;
+  border: 1px solid #ccd3c8;
+  border-radius: 5px;
+  padding: 12px;
+  background: #fbfcf9;
+  font: 500 15px "DM Sans", sans-serif;
+}
+.simple-auth-card textarea:focus {
+  border-color: var(--green);
+  outline: 3px solid rgba(47,110,78,.10);
+}
 .simple-auth-card button {
   width: 100%;
   height: 48px;
@@ -301,6 +315,33 @@ a { color: inherit; text-decoration: none; }
 .simple-auth-card button:hover { background: var(--green); }
 .simple-auth-card .simple-auth-link { margin: 18px 0 0; }
 .simple-auth-card .simple-auth-link a { color: var(--green); font-weight: 800; }
+
+.admin-table-wrap {
+  overflow-x: auto;
+  margin: 12px 0 42px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+}
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.admin-table th,
+.admin-table td {
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.admin-table th {
+  background: #edf1e8;
+  color: var(--forest);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
 
 .site-footer { background: #10271b; color: white; }
 .footer-shell { max-width: 1240px; margin: auto; padding: 54px 24px; display: flex; justify-content: space-between; }

@@ -64,7 +64,7 @@ class Contacts(db.Model):
     sno = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(80), nullable=False)
     email = db.Column(db.String(120), nullable=False)
-    contact_no = db.Column(db.String(20), nullable=False)
+    contact_no = db.Column(db.String(20), nullable=True)
     address = db.Column(db.String(255), nullable=False)
     date = db.Column(db.DateTime, default=datetime.utcnow)
 
@@ -312,13 +312,12 @@ def contact():
     if request.method == "POST":
         name = request.form.get("name", "").strip()
         email = request.form.get("email", "").strip().lower()
-        contact_no = request.form.get("contact_no", "").strip()
         address = request.form.get("address", "").strip()
-        if not all([name, email, contact_no, address]):
+        if not all([name, email, address]):
             flash("Please complete every contact field.", "error")
         else:
             db.session.add(
-                Contacts(name=name, email=email, contact_no=contact_no, address=address)
+                Contacts(name=name, email=email, contact_no="", address=address)
             )
             db.session.commit()
             flash("Thank you. We received your message.", "success")
