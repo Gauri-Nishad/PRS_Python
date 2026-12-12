@@ -1,81 +1,38 @@
-{% extends "layout2.html" %}
+{% extends "layout.html" %}
+{% block title %}Land categories | Property Palace{% endblock %}
 {% block body %}
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <title>Login page</title>
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.0/css/bootstrap.min.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://unicons.iconscout.com/release/v2.1.9/css/unicons.css"
-    />
-    <link rel="stylesheet" href="static/newoffer.css"/>
-  </head>
-  <body>
-    <section class="Popular" id="Popular">
-      <h3 class="heading">LAND CATEGORY</h3>
-      <div class="box-container">
-        <div class="box"> 
-          <!-- <a href="#" class="fas fa-heart"></a>
-          <a href="#" class="fas fa-eye"></a> -->
-         <img src="https://images.pexels.com/photos/7728121/pexels-photo-7728121.jpeg?auto=compress&cs=tinysrgb&w=600" alt="rose">
-        
-          <h2>CLAY</h2> 
-                 
-                <span></span>
-                <a href="/register2" class="btn" onclick="myFunction()">SEE MORE</a> 
-                </div>
-    
-                <div class="box"> 
-                  <!-- <a href="#" class="fas fa-heart"></a>
-                  <a href="#" class="fas fa-eye"></a> -->
-                 <img src="https://images.pexels.com/photos/7728082/pexels-photo-7728082.jpeg?auto=compress&cs=tinysrgb&w=600" alt="parijat">
-                  <h2>RED</h2> 
-                      
-                           <span>
-                           
-                            
-                           
-                            </span>
-                        <a href="/register2" class="btn" onclick="myFunction()">SEE MORE</a> 
-                        </div>
-    
-                      
-                                <div class="box"> 
-                                  <!-- <a href="#" class="fas fa-heart"></a>
-                                  <a href="#" class="fas fa-eye"></a> -->
-                                 <img src="https://media.istockphoto.com/id/1226374342/photo/agriculture-organic-gardening-planting-or-ecology-concept-dirty-woman-hands-holding-moist.jpg?b=1&s=612x612&w=0&k=20&c=E5UIH_blolloicQHKQVatvrjosQhKunelvyhRd7LHjs=" alt="rose">
-                                  <h2>BLACK</h2> 
-                                     
-                                        <span>
-                                  
-                                        </span>
-                                        <a href="/register2" class="btn" onclick="myFunction()">SEE MORE</a> 
-                                        </div>
-    
-                                        <div class="box"> 
-                                          <!-- <a href="#" class="fas fa-heart"></a>
-                                          <a href="#" class="fas fa-eye"></a> -->
-                                         <img src="https://images.pexels.com/photos/2203685/pexels-photo-2203685.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="garbera">
-                                          <h2>LOAMY</h2> 
-                                                 
-                                                <span></span>
-                                                <a href="/register2" class="btn" onclick="myFunction()">SEE MORE</a> 
-                                                </div>
-    
-                                             
-                                  </div>
-                                  </section> 
-                                  <br>
-                                  <br>
-                                  <br>
-                                  <br>
-                                 
-                                  </body>
-                                  </html>
-                          
- {% endblock %}
+<section class="category-page">
+  <div class="section-shell">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow dark">Browse by soil</span>
+        <h2>Find the right kind of land</h2>
+      </div>
+      <a class="text-link" href="{{ url_for('index') }}">View all listings →</a>
+    </div>
+
+    <div class="category-showcase">
+      {% set categories = [
+        ('Clay', 'clay', 'Fine-textured soil that retains moisture and nutrients.', 'https://images.pexels.com/photos/7728121/pexels-photo-7728121.jpeg'),
+        ('Red', 'red', 'Mineral-rich soil suited to a range of crops.', 'https://images.pexels.com/photos/7728082/pexels-photo-7728082.jpeg'),
+        ('Black', 'black', 'Deep, fertile soil known for strong moisture retention.', 'https://media.istockphoto.com/id/1226374342/photo/agriculture-organic-gardening-planting-or-ecology-concept-dirty-woman-hands-holding-moist.jpg'),
+        ('Loamy', 'loamy', 'Balanced soil with good drainage and aeration.', 'https://images.pexels.com/photos/2203685/pexels-photo-2203685.jpeg')
+      ] %}
+      {% for name, route, description, image in categories %}
+      <article class="category-showcase-card">
+        <img src="{{ image }}?auto=compress&cs=tinysrgb&w=900" alt="{{ name }} soil">
+        <div class="category-showcase-body">
+          <span>{{ name }} soil</span>
+          <p>{{ description }}</p>
+          {% if logged_in %}
+            <a href="{{ url_for(route) }}">Explore {{ name.lower() }} land →</a>
+          {% else %}
+            <a href="{{ url_for('register2') }}">Register to explore →</a>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

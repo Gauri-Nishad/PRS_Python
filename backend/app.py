@@ -326,32 +326,32 @@ def contact():
 
 
 @app.route("/properties")
-@app.route("/<string:soil_type>")
 def soil_properties(soil_type=None):
-    if soil_type not in {"clay", "black", "red", "loamy"}:
-        return redirect(url_for("index"))
-    detai = Details.query.filter(db.func.lower(Details.type) == soil_type).all()
-    return render_template("newoffer.html", detai=detai, soil_type=soil_type)
+    return redirect(url_for("index"))
 
 
 @app.route("/clay")
 def clay():
-    return redirect(url_for("soil_properties", soil_type="clay"))
+    detai = Details.query.filter(db.func.lower(Details.type) == "clay").all()
+    return render_template("newoffer.html", detai=detai, soil_type="clay")
 
 
 @app.route("/black")
 def black():
-    return redirect(url_for("soil_properties", soil_type="black"))
+    detai = Details.query.filter(db.func.lower(Details.type) == "black").all()
+    return render_template("newoffer.html", detai=detai, soil_type="black")
 
 
 @app.route("/red")
 def red():
-    return redirect(url_for("soil_properties", soil_type="red"))
+    detai = Details.query.filter(db.func.lower(Details.type) == "red").all()
+    return render_template("newoffer.html", detai=detai, soil_type="red")
 
 
 @app.route("/loamy")
 def loamy():
-    return redirect(url_for("soil_properties", soil_type="loamy"))
+    detai = Details.query.filter(db.func.lower(Details.type) == "loamy").all()
+    return render_template("newoffer.html", detai=detai, soil_type="loamy")
 
 
 @app.route("/dashboard", methods=["GET", "POST"])
