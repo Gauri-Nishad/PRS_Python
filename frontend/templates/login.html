@@ -1,32 +1,25 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}" />
-    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='login.css') }}" />
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body><h1>Login</h1>
- <p>Please LOGIN after registeration<p>
-
-    <form action="/login" method="post">
-        
-         <div class="container">
-          <label for="uname"><b>Email</b></label>
-          <input type="text" placeholder="Enter Email" name="email" required><br><br>
-      
-          <label for="psw"><b>Password</b></label>
-          <input type="password" placeholder="Enter Password" name="passw" required><br><br>
-      
-          <button type="submit">Login</button>
-        </div>
-          <div class="container signin">
-            <p>Don't have an account? <a href="/register"> Register</a>.</p>
-           
-      </form>
-</body>
-</html>
-    
-     
+{% extends "layout2.html" %}
+{% block title %}Landlord sign in | Property Palace{% endblock %}
+{% block body %}
+<section class="auth-shell">
+  <div class="auth-card">
+    <div class="auth-copy">
+      <span class="eyebrow dark">Landlord portal</span>
+      <h1>Welcome back.</h1>
+      <p>Sign in to manage your agricultural property listings.</p>
+    </div>
+    <form class="auth-form" action="{{ url_for('login') }}" method="post">
+      <label>
+        <span>Email address</span>
+        <input type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+      </label>
+      <label>
+        <span>Password</span>
+        <input type="password" name="passw" placeholder="Enter your password" autocomplete="current-password" minlength="6" required>
+      </label>
+      <button class="auth-submit" type="submit">Sign in</button>
+      <p class="auth-switch">New landlord? <a href="{{ url_for('register') }}">Create an account</a></p>
+    </form>
+  </div>
+</section>
+{% endblock %}

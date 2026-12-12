@@ -1,29 +1,25 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <link rel="stylesheet" type = "text/css" href="/static/admin.css" />
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin</title>
-</head>
-<body>
-    <h1>Login Form</h1>
-     <form action="/userlogin" method="post">
-       
-         <div class="container">
-          <label for="uname"><b>Email</b></label>
-          <input type="text" placeholder="Enter Email" name="email" required><br><br>
-      
-          <label for="psw"><b>Password</b></label>
-          <input type="password" placeholder="Enter Password" name="passw" required><br><br>
-      
-          <a href="/index2"><button type="submit">Submit</button></a>
-
-          <p>Don't have an account? <a href="/register2">Register here</a>.</p>
-        </div>
-         
-      </form>
-</body>
-</html>
+{% extends "layout2.html" %}
+{% block title %}Tenant sign in | Property Palace{% endblock %}
+{% block body %}
+<section class="auth-shell">
+  <div class="auth-card">
+    <div class="auth-copy">
+      <span class="eyebrow dark">Tenant portal</span>
+      <h1>Find your next plot.</h1>
+      <p>Sign in to explore and save agricultural properties.</p>
+    </div>
+    <form class="auth-form" action="{{ url_for('userlogin') }}" method="post">
+      <label>
+        <span>Email address</span>
+        <input type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+      </label>
+      <label>
+        <span>Password</span>
+        <input type="password" name="passw" placeholder="Enter your password" autocomplete="current-password" minlength="6" required>
+      </label>
+      <button class="auth-submit" type="submit">Sign in</button>
+      <p class="auth-switch">New to Property Palace? <a href="{{ url_for('register2') }}">Create a tenant account</a></p>
+    </form>
+  </div>
+</section>
+{% endblock %}
