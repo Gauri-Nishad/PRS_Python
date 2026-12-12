@@ -25,6 +25,9 @@ class AuthenticationProfileTests(unittest.TestCase):
         db.engine.dispose()
         self.app_context.pop()
 
+    def test_test_database_is_in_memory(self):
+        self.assertIsNone(db.engine.url.database)
+
     def create_account(self, role="Tenant", email=None):
         account = Accounts(
             name="Example User",
