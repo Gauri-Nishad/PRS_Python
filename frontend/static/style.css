@@ -443,6 +443,90 @@ a { color: inherit; text-decoration: none; }
   white-space: nowrap;
 }
 
+.land-form-shell {
+  min-height: calc(100vh - 88px);
+  padding: 125px 20px 70px;
+  background: var(--cream);
+}
+.land-form-heading {
+  max-width: 720px;
+  margin: 0 auto 26px;
+}
+.land-form-heading h1 {
+  margin: 0;
+  font: 800 clamp(34px, 5vw, 48px) "Manrope", sans-serif;
+  letter-spacing: -.04em;
+}
+.land-form-heading p {
+  margin: 10px 0 0;
+  color: var(--muted);
+}
+.land-form {
+  max-width: 720px;
+  display: grid;
+  gap: 18px;
+  margin: 0 auto;
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  box-shadow: 0 10px 30px rgba(23,34,27,.05);
+}
+.land-form label {
+  display: grid;
+  gap: 7px;
+}
+.land-form label > span {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+.land-form label b,
+.land-form-required b { color: #a74b3d; }
+.land-form input,
+.land-form select,
+.land-form textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 12px;
+  border: 1px solid #ccd3c8;
+  border-radius: 5px;
+  background: #fff;
+  color: var(--ink);
+  font: 500 15px "DM Sans", sans-serif;
+}
+.land-form textarea { resize: vertical; }
+.land-form input:focus,
+.land-form select:focus,
+.land-form textarea:focus {
+  border-color: var(--green);
+  outline: 3px solid rgba(47,110,78,.1);
+}
+.land-form label > small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.land-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.land-form-required {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.land-form-submit {
+  min-height: 48px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--forest);
+  color: white;
+  font: 700 15px "DM Sans", sans-serif;
+  cursor: pointer;
+}
+.land-form-submit:hover { background: var(--green); }
+
 .site-footer { background: #10271b; color: white; }
 .footer-shell { max-width: 1240px; margin: auto; padding: 54px 24px; display: flex; justify-content: space-between; }
 .footer-brand { margin-bottom: 18px; }
@@ -486,4 +570,7 @@ a { color: inherit; text-decoration: none; }
   .category-showcase-card img { height: 220px; }
   .category-showcase-body { grid-template-columns: 1fr; }
   .category-showcase-body a { margin-top: 8px; }
+  .land-form-shell { padding: 110px 14px 40px; }
+  .land-form { padding: 22px 18px; }
+  .land-form-row { grid-template-columns: 1fr; }
 }
