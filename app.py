@@ -1,6 +1,7 @@
 from flask import Flask,render_template,request,session,json,redirect,url_for
 from flask_sqlalchemy import SQLAlchemy
 from datetime import datetime
+import os
 
 app = Flask(__name__)
 
@@ -9,7 +10,10 @@ with open('configure.json','r') as c:
 
 app.secret_key="super-secret-key"
 
-app.config["SQLALCHEMY_DATABASE_URI"] = "mysql://root:@localhost/property"
+app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv(
+    "DATABASE_URL",
+    "sqlite:///property.db"
+)
 # initialize the app with the extension
 db= SQLAlchemy(app)
 
@@ -222,4 +226,6 @@ def dashboard():
     return render_template("admin.html",params=params)
 
 if __name__ == '__main__':
+    with app.app_context():
+        db.create_all()
     app.run(debug=True , port=5000)
