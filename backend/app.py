@@ -2,6 +2,7 @@ import os
 from pathlib import Path
 from datetime import datetime
 from functools import wraps
+from urllib.parse import urlparse
 
 from flask import Flask, flash, redirect, render_template, request, session, url_for
 from flask_sqlalchemy import SQLAlchemy
@@ -270,24 +271,40 @@ def landlord():
         if any(not request.form.get(field, "").strip() for field in required):
             flash("Please complete all required listing fields.", "error")
         else:
-            listing = Details(
-                name=request.form["name"].strip(),
-                location=request.form["location"].strip(),
-                contact_no=request.form["contact_no"].strip(),
-                area=int(request.form["area"]),
-                price=int(request.form["price"]),
-                surround=request.form.get("surround", "").strip(),
-                owner=request.form.get("owner", "").strip(),
-                debt=request.form.get("debt", "").strip(),
-                type=request.form.get("type", "").strip(),
-                subject=request.form["subject"].strip(),
-                img=request.form.get("img", "").strip(),
-                owner_id=session["account_id"],
-            )
-            db.session.add(listing)
-            db.session.commit()
-            flash("Your property listing was published.", "success")
-            return redirect(url_for("index2"))
+            try:
+                area = int(request.form["area"])
+                price = int(request.form["price"])
+            except ValueError:
+                flash("Area and monthly rent must be whole numbers.", "error")
+            else:
+                image_url = request.form.get("img", "").strip()
+                parsed_image_url = urlparse(image_url)
+                if area <= 0 or price <= 0:
+                    flash("Area and monthly rent must be greater than zero.", "error")
+                elif image_url and (
+                    parsed_image_url.scheme not in {"http", "https"}
+                    or not parsed_image_url.netloc
+                ):
+                    flash("Photo URL must start with http:// or https://.", "error")
+                else:
+                    listing = Details(
+                        name=request.form["name"].strip(),
+                        location=request.form["location"].strip(),
+                        contact_no=request.form["contact_no"].strip(),
+                        area=area,
+                        price=price,
+                        surround=request.form.get("surround", "").strip(),
+                        owner=request.form.get("owner", "").strip(),
+                        debt=request.form.get("debt", "").strip(),
+                        type=request.form.get("type", "").strip(),
+                        subject=request.form["subject"].strip(),
+                        img=image_url,
+                        owner_id=session["account_id"],
+                    )
+                    db.session.add(listing)
+                    db.session.commit()
+                    flash("Your property listing was published.", "success")
+                    return redirect(url_for("index2"))
     return render_template("landlord.html", logged_in=logged_in())
 
 

@@ -5,6 +5,7 @@
   <div class="property-grid" style="grid-template-columns:minmax(0,1.5fr) minmax(280px,.7fr)">
     <div class="property-card">
       <div class="property-image" style="height:420px">
+        {% if listing.img %}<img class="property-cover" src="{{ listing.img }}" alt="Land at {{ listing.location }}">{% endif %}
         <span class="soil-badge">{{ listing.type or "Agricultural" }}</span>
       </div>
     </div>

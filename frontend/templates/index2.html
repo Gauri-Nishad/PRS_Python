@@ -10,6 +10,7 @@
     {% for det in detai %}
     <article class="property-card">
       <div class="property-image">
+        {% if det.img %}<img class="property-cover" src="{{ det.img }}" alt="Land at {{ det.location }}">{% endif %}
         <span class="soil-badge">{{ det.type or 'Agricultural' }}</span>
         <span class="listing-mark">For rent</span>
       </div>

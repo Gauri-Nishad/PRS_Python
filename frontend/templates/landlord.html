@@ -1,132 +1,114 @@
-{% extends "layout2.html" %}
+{% extends "layout.html" %}
+{% block title %}List your land | Property Palace{% endblock %}
 {% block body %}
+<section class="listing-page">
+  <div class="listing-intro">
+    <span class="eyebrow dark">Landlord workspace</span>
+    <h1>Give your land a new purpose.</h1>
+    <p>Share the details tenants need to understand your property and get in touch.</p>
+  </div>
 
-<style>
-   
-   
-    
-    /* Add padding to containers */
-    .container {
-      padding: 16px;
-      background-color: white;
-    }
-    
-    /* Full-width input fields */
-    input[type=text], input[type=password] , input[type=textarea]{
-      width: 100%;
-      padding: 15px;
-      margin: 5px 0 22px 0;
-      display: inline-block;
-      border: none;
-      background: #f1f1f1;
-    }
-    
-    input[type=text]:focus, input[type=password]:focus, input[type=tel]:focus, input[type=file]:focus {
-      background-color: #ddd;
-      outline: none;
-    }
-    
-    /* Overwrite default styles of hr */
-    hr {
-      border: 1px solid #f1f1f1;
-      margin-bottom: 25px;
-    }
-    
-    /* Set a style for the submit button */
-    .landlordbtn {
-      background-color: darkblue;
-      color: white;
-      padding: 16px 20px;
-      margin: 8px 0;
-      border: none;
-      cursor: pointer;
-      width: 100%;
-      opacity: 0.9;
-    }
-    
-    .landlordbtn:hover {
-      opacity: 1;
-    }
-    
-    /* Add a blue text color to links */
-    a {
-      color: dodgerblue;
-    }
-    
-    h1 , p{
-        text-align: center;
-    }
-    </style>
-<body>
-  
+  <div class="listing-layout">
+    <form class="listing-form" action="{{ url_for('landlord') }}" method="post">
+      <section class="form-section">
+        <div class="form-section-heading">
+          <span class="form-step">01</span>
+          <div><h2>Property details</h2><p>Tell tenants what is available.</p></div>
+        </div>
+        <div class="form-grid">
+          <label class="form-field">
+            <span>Listing title <b>*</b></span>
+            <input type="text" name="name" placeholder="e.g. Riverside farm plot" maxlength="80" required>
+          </label>
+          <label class="form-field">
+            <span>Location <b>*</b></span>
+            <input type="text" name="location" placeholder="Village, city, or district" maxlength="120" required>
+          </label>
+          <label class="form-field">
+            <span>Landlord contact number <b>*</b></span>
+            <input type="tel" name="contact_no" placeholder="Phone number for tenant inquiries" maxlength="20" required>
+          </label>
+          <label class="form-field">
+            <span>Soil type</span>
+            <select name="type">
+              <option value="Black">Black soil</option>
+              <option value="Red">Red soil</option>
+              <option value="Clay">Clay soil</option>
+              <option value="Loamy">Loamy soil</option>
+              <option value="Silty">Silty soil</option>
+              <option value="Peaty">Peaty soil</option>
+              <option value="Sandy">Sandy soil</option>
+            </select>
+          </label>
+          <label class="form-field">
+            <span>Land area (sq ft) <b>*</b></span>
+            <input type="number" name="area" placeholder="e.g. 5000" min="1" step="1" required>
+          </label>
+          <label class="form-field">
+            <span>Monthly rent (₹) <b>*</b></span>
+            <input type="number" name="price" placeholder="e.g. 12000" min="1" step="1" required>
+          </label>
+        </div>
+      </section>
 
-        
-<form action="/landlord" method ="post">
-    <div class="container">
-      <h1>LANDLORD</h1>
-      <p>Please fill in this form for Renting you land.</p>
-     
-  
-      <label for="name"><b>Name</b></label>
-      <input type="text" placeholder="Enter Name" name="name" id="name" required>
-  
-      <label for="name"><b>Location</b></label>
-      <input type="text" placeholder="Enter Location" name="location" id="Location" required>
-  
-      <label for="phone"><b>Contact no</b></label>
-      <input type="text" placeholder="contact no" name="contact_no" id="contact no" required></br></br>
-      
-      <label for="name"><b> Area of your land</b></label>
-      <input type="text" placeholder="Area in sqft" name="area" id="area" required>
+      <section class="form-section">
+        <div class="form-section-heading">
+          <span class="form-step">02</span>
+          <div><h2>Additional information</h2><p>Help tenants decide if the land is right for them.</p></div>
+        </div>
+        <div class="form-grid">
+          <label class="form-field">
+            <span>Surroundings</span>
+            <input type="text" name="surround" placeholder="Nearby water, roads, or facilities" maxlength="120">
+          </label>
+          <label class="form-field">
+            <span>Are you the landowner?</span>
+            <select name="owner">
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </label>
+          <label class="form-field">
+            <span>Is the land under debt?</span>
+            <select name="debt">
+              <option value="No">No</option>
+              <option value="Yes">Yes</option>
+            </select>
+          </label>
+          <label class="form-field form-field-wide">
+            <span>Description <b>*</b></span>
+            <textarea name="subject" rows="5" maxlength="500" placeholder="Describe the land, access, water supply, and suitable uses." required></textarea>
+          </label>
+          <label class="form-field form-field-wide">
+            <span>Photo URL <small>Optional</small></span>
+            <input type="url" name="img" placeholder="https://example.com/your-land-photo.jpg">
+            <small>Paste a direct image link. You can publish without a photo.</small>
+          </label>
+        </div>
+      </section>
 
-      <label for="name"><b>Surroundings of your lands</b></label>
-      <input type="text" placeholder="Surroundings of your lands" name="surround" id="surround" required>
-      
-      <label for="name"><b> Price of your land for rent</b></label>
-      <input type="text" placeholder="Price in rupee" name="price" id="price" required>
+      <div class="listing-form-footer">
+        <p><b>*</b> Required fields</p>
+        <button type="submit">Publish listing <span aria-hidden="true">→</span></button>
+      </div>
+    </form>
 
-        <label for="text">Are you the owner of your Land:</label>
-        <select name="owner" id="text">
-          <option value="Yes">Yes</option>
-          <option value="No">No</option>
-        </select>
-<br><br><br>
-
-    
-      <label for="text">Does your land in a debt:</label>
-      <select name="debt" id="text">
-        <option value="Yes">Yes</option>
-        <option value="No">No</option>
-      </select>  <br><br><br>
-
-      <label for="text">Type of your Land:</label>
-<select name="type" id="text">
-  <option value="Black">Black</option>
-  <option value="Red">Red</option>
-  <option value="Clay">Clay</option>
-  <option value="Loamy">Loamy</option>
-  <option value="Silty">Silty</option>
-  <option value="Peaty">Peaty</option>
-  <option value="Sandy">Sandy</option>
-</select>
-<br><br><br>
-   
-  
-      <label for="img">Select image of your land:</label>
-      <input type="file" id="img" name="img" accept="image/png"><br><br>
-
-      <label for="text">Description of your Land:</label>
-      <textarea id="subject" name="subject" rows="4" cols="50"></textarea>
-      <br>
-      
-    
-      <a href="/index2"> <button type="submit" class="landlordbtn">Submit</button> </a>
-    </div>
-    
-  
-  </form>
-  
-  </body>
-  </body>
-  </html>
-  {% endblock %}
+    <aside class="listing-aside">
+      <div class="listing-aside-card">
+        <span class="eyebrow dark">A quick guide</span>
+        <h2>Help your listing stand out.</h2>
+        <ul>
+          <li><span>1</span><div><strong>Be specific</strong><small>Use a clear title and accurate location.</small></div></li>
+          <li><span>2</span><div><strong>Share useful details</strong><small>Mention soil, water, and access.</small></div></li>
+          <li><span>3</span><div><strong>Keep contact details current</strong><small>Tenants use this number to reach you.</small></div></li>
+        </ul>
+      </div>
+      <div class="listing-help">
+        <strong>Need to make a change?</strong>
+        <p>You can review and delete your listings from My account after publishing.</p>
+        <a href="{{ url_for('account') }}">Go to My account →</a>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}
